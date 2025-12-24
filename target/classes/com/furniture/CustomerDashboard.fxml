@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.furniture.CustomerControllerController">
+   
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="1000.0" spacing="15.0" style="-fx-background-color: #2c3e50; -fx-padding: 10;">
+         <children>
+            <Label fx:id="welcomeLabel" text="Welcome, Customer" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <TextField fx:id="searchField" prefHeight="30.0" prefWidth="300.0" promptText="Search furniture..." />
+            <Button mnemonicParsing="false" onAction="#handleSearch" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Search" />
+            <Region prefWidth="20.0" />
+            <Button fx:id="logoutBtn" mnemonicParsing="false" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Logout" />
+         </children>
+      </HBox>
+   </top>
+
+   <left>
+      <VBox prefHeight="640.0" prefWidth="200.0" spacing="10.0" style="-fx-background-color: #ecf0f1; -fx-padding: 15;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Categories">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#showAllItems" prefWidth="170.0" text="All Items" />
+            <Button mnemonicParsing="false" onAction="#filterChairs" prefWidth="170.0" text="Chairs" />
+            <Button mnemonicParsing="false" onAction="#filterTables" prefWidth="170.0" text="Tables" />
+            <Button mnemonicParsing="false" onAction="#filterSofas" prefWidth="170.0" text="Sofas" />
+            <Button mnemonicParsing="false" onAction="#filterBeds" prefWidth="170.0" text="Beds" />
+            <Button mnemonicParsing="false" onAction="#filterWardrobes" prefWidth="170.0" text="Wardrobes" />
+            <Button mnemonicParsing="false" onAction="#filterTvUnits" prefWidth="170.0" text="TV Units" />
+            
+            <Separator prefWidth="200.0">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Separator>
+            
+            <Label text="Price Filter">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Label>
+            <TextField fx:id="minPriceField" promptText="Min Price ($)" />
+            <TextField fx:id="maxPriceField" promptText="Max Price ($)" />
+            <Button mnemonicParsing="false" onAction="#applyPriceFilter" prefWidth="170.0" style="-fx-background-color: #95a5a6; -fx-text-fill: white;" text="Apply Filter" />
+            <Separator prefWidth="200.0" />
+           <Button mnemonicParsing="false" onAction="#handleSortByPrice" prefWidth="170.0" 
+        style="-fx-background-color: #f1c40f; -fx-text-fill: white; -fx-font-weight: bold;" 
+        text="Sort by Price (Low-High)" />
+         </children>
+      </VBox>
+   </left>
+
+   <center>
+      <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" BorderPane.alignment="CENTER">
+         <content>
+            <FlowPane fx:id="productsPane" hgap="20.0" prefHeight="600.0" prefWidth="600.0" style="-fx-padding: 20;" vgap="20.0" />
+         </content>
+      </ScrollPane>
+   </center>
+
+   <right>
+      <VBox prefHeight="640.0" prefWidth="250.0" spacing="10.0" style="-fx-background-color: #dfe6e9; -fx-padding: 15;" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="My Cart" textFill="#2c3e50">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+            
+            <ListView fx:id="cartListView" prefHeight="400.0" prefWidth="220.0" VBox.vgrow="ALWAYS" />
+            
+            <Separator prefWidth="200.0" />
+            
+            <HBox>
+               <children>
+                  <Label fx:id="cartItemsLabel" text="Items: 0" />
+                  <Region HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <Label fx:id="cartTotalLabel" text="Total: $0.00" textFill="#e67e22">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            
+            <Button mnemonicParsing="false" onAction="#viewCart" prefWidth="220.0" text="View Full Details" />
+            <Button mnemonicParsing="false" onAction="#checkout" prefHeight="40.0" prefWidth="220.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" text="CHECKOUT NOW" />
+         </children>
+      </VBox>
+   </right>
+</BorderPane>
